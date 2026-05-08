@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Apex Academy — Your journey to financial independence begins here.</title>
+
+<meta name="title" content="Apex Academy — Financial Independence">
+<meta name="description" content="A 4-week intensive in financial literacy and entrepreneurship for young Cameroonians. 30 slots available.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Apex Academy — Cohort 1 June 2026">
+<meta property="og:description" content="Your journey to financial independence begins here at Apex Academy.">
+<meta property="og:image" content="https://kcarrzcxwhhcicclcxlc.supabase.co/storage/v1/object/public/assets/Apex_Logo.jpg">
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
+:root {
+    --navy: #061221; --navy-mid: #0B1F3A; --gold: #C9A84C; --gold-light: #E2C87A;
+    --white: #FFFFFF; --muted: #8A9BB0; --border: rgba(201, 168, 76, 0.15);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--navy); color: var(--white); line-height: 1.6; }
+
+/* ── NAVIGATION ── */
+nav {
+    position: fixed; top: 0; width: 100%; z-index: 1000;
+    padding: 20px 50px; display: flex; justify-content: space-between; align-items: center;
+    background: rgba(6, 18, 33, 0.9); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border);
+}
+.nav-logo { font-family: 'Cormorant Garamond', serif; font-size: 24px; font-weight: 600; color: var(--white); text-decoration: none; }
+.nav-logo span { color: var(--gold); }
+.nav-links { display: flex; gap: 30px; }
+.nav-links a { color: var(--muted); text-decoration: none; font-size: 13px; transition: 0.3s; }
+.nav-links a:hover { color: var(--gold); }
+.nav-cta { background: var(--gold); color: var(--navy); padding: 10px 22px; border-radius: 4px; font-weight: 700; text-decoration: none; font-size: 13px; }
+
+/* ── HERO ── */
+.hero {
+    min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; padding: 0 20px; background: radial-gradient(circle at center, #0B1F3A 0%, #061221 100%);
+}
+.hero h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(40px, 7vw, 75px); line-height: 1.1; margin-bottom: 25px; max-width: 900px; }
+.hero h1 em { color: var(--gold); font-style: italic; }
+.hero p { font-size: 18px; color: var(--muted); max-width: 600px; margin-bottom: 40px; }
+
+/* ── SECTIONS ── */
+section { padding: 100px 20px; }
+.container { max-width: 1100px; margin: 0 auto; }
+.section-label { font-size: 11px; text-transform: uppercase; color: var(--gold); letter-spacing: 2px; margin-bottom: 15px; display: block; }
+.section-title { font-family: 'Cormorant Garamond', serif; font-size: 42px; margin-bottom: 40px; }
+
+/* ── CURRICULUM GRID ── */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; }
+.card { background: rgba(255, 255, 255, 0.02); border: 1px solid var(--border); padding: 30px; border-radius: 8px; transition: 0.3s; }
+.card h4 { color: var(--gold); margin-bottom: 10px; font-family: 'Cormorant Garamond', serif; font-size: 22px; }
+
+/* ── PRICING & TIERS ── */
+.tier-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px; }
+.tier-box { border: 1px solid var(--gold); padding: 30px; border-radius: 12px; background: rgba(201, 168, 76, 0.05); }
+.tier-box h3 { margin-bottom: 15px; color: var(--gold-light); }
+.tier-box ul { list-style: none; font-size: 14px; color: var(--muted); }
+.tier-box li { margin-bottom: 8px; }
+
+/* ── TESTIMONIALS ── */
+.test-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+.test-card { background: var(--navy-mid); padding: 35px; border-radius: 12px; border-bottom: 3px solid var(--gold); }
+.test-text { font-style: italic; margin-bottom: 20px; font-size: 15px; }
+.test-name { font-weight: 700; color: var(--gold); display: block; }
+
+/* ── FORM ── */
+.form-container { max-width: 600px; margin: 0 auto; background: var(--navy); border: 1px solid var(--gold); padding: 40px; border-radius: 12px; }
+.step-panel { display: none; }
+.step-panel.active { display: block; }
+.fg { margin-bottom: 20px; }
+.fg label { display: block; font-size: 11px; color: var(--gold); margin-bottom: 8px; text-transform: uppercase; }
+input, select { width: 100%; background: rgba(255,255,255,0.05); border: 1px solid var(--border); padding: 12px; color: white; border-radius: 4px; outline: none; }
+.btn-next { width: 100%; background: var(--gold); color: var(--navy); border: none; padding: 15px; font-weight: 700; cursor: pointer; text-transform: uppercase; }
+
+/* ── ADMIN ── */
+#adminModal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.95); z-index: 2000; padding: 50px; overflow-y: auto; }
+</style>
+</head>
+<body>
+
+<nav>
+    <a href="#" class="nav-logo">Apex <span>Academy</span></a>
+    <div class="nav-links">
+        <a href="#about">About</a>
+        <a href="#curriculum">Programs</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#pricing">Fees</a>
+    </div>
+    <a href="#apply" class="nav-cta">Enroll Now</a>
+</nav>
+
+<section class="hero">
+    <h1>Your journey to <em>financial independence</em> begins here.</h1>
+    <p>A professional 4-week intensive built to help Cameroonian entrepreneurs build businesses that actually scale.</p>
+    <a href="#apply" class="nav-cta" style="padding: 15px 35px; font-size: 16px;">Enroll in Cohort 1</a>
+</section>
+
+<section id="about">
+    <div class="container">
+        <span class="section-label">About the Academy</span>
+        <h2 class="section-title">Beyond the Classroom</h2>
+        <p style="max-width: 700px; color: var(--muted); font-size: 18px;">Apex Academy is a high-intensity launchpad for the next generation of Cameroonian business leaders. We bridge the gap between "having a hustle" and "running a company" through practical financial literacy and modern business systems.</p>
+    </div>
+</section>
+
+<section id="curriculum" style="background: #08182b;">
+    <div class="container">
+        <span class="section-label">The Curriculum</span>
+        <h2 class="section-title">10 Core Modules</h2>
+        <div class="grid">
+            <div class="card"><h4>1. Money Minds</h4><p>Psychology of wealth and managing personal vs business capital.</p></div>
+            <div class="card"><h4>2. The Numbers Game</h4><p>Mastering revenue, cost of goods, and calculating real profit.</p></div>
+            <div class="card"><h4>3. Price It Right</h4><p>Strategies for value-based pricing in the local market.</p></div>
+            <div class="card"><h4>4. Mobile Money Mastery</h4><p>Professionalizing MTN/Orange Money for business transactions.</p></div>
+            <div class="card"><h4>5. Debt & Credit</h4><p>When to take a loan and how to manage interest safely.</p></div>
+            <div class="card"><h4>6. The Apex Mindset</h4><p>Discipline, routine, and the grit required to win.</p></div>
+            <div class="card"><h4>7. Speak Like a Pro</h4><p>Client communication, negotiation, and high-stakes pitching.</p></div>
+            <div class="card"><h4>8. Digital Branding</h4><p>Using WhatsApp, Instagram, and TikTok for marketing.</p></div>
+            <div class="card"><h4>9. Market Research</h4><p>Identifying your ideal customer and out-maneuvering competition.</p></div>
+            <div class="card"><h4>10. The Blueprint</h4><p>Finalizing your actionable business plan for launch.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="schedule">
+    <div class="container">
+        <span class="section-label">The Schedule</span>
+        <h2 class="section-title">4 Weeks of Intensity</h2>
+        <div class="grid">
+            <div class="card"><h4>Week 1</h4><p>Orientation & Foundations of Money.</p></div>
+            <div class="card"><h4>Week 2</h4><p>Business Models & Customer Discovery.</p></div>
+            <div class="card"><h4>Week 3</h4><p>Branding & Sales Intensive.</p></div>
+            <div class="card"><h4>Week 4</h4><p>Final Business Plan & Graduation.</p></div>
+        </div>
+    </div>
+</section>
+
+<section id="pricing" style="background: #08182b;">
+    <div class="container">
+        <span class="section-label">Fees & Tiers</span>
+        <h2 class="section-title">Transparent Investment</h2>
+        <div class="tier-grid">
+            <div class="tier-box">
+                <h3>70,000 FCFA</h3>
+                <p>Total Tuition (2 Installments)</p>
+                <hr style="border: 0.5px solid var(--border); margin: 20px 0;">
+                <p>Includes Starter Kit, Mentorship, and Certification.</p>
+            </div>
+            <div class="tier-box">
+                <h3>Track Specializations</h3>
+                <ul>
+                    <li>Tier 1: Low Capital (Marketing, Events, Tutoring)</li>
+                    <li>Tier 2: Moderate Capital (Agriculture, Catering, Tech)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="testimonials">
+    <div class="container">
+        <span class="section-label">Testimonials</span>
+        <h2 class="section-title">From Our Alumni</h2>
+        <div class="test-grid">
+            <div class="test-card">
+                <p class="test-text">"Before Apex, I was just selling. Now I understand my margins. I stopped losing money on deliveries and actually started saving."</p>
+                <span class="test-name">Marie-Noelle, Douala</span>
+            </div>
+            <div class="test-card">
+                <p class="test-text">"The module on Mobile Money mastery changed how I collect payments. It's more professional and my clients trust me more now."</p>
+                <span class="test-name">Jean-Paul, Yaoundé</span>
+            </div>
+            <div class="test-card">
+                <p class="test-text">"The business plan I built in Week 4 helped me get my first 100k investment from a family member. They saw I was serious."</p>
+                <span class="test-name">Blessing, Buea</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="apply">
+    <div class="container">
+        <div class="form-container">
+            <div class="step-panel active" id="step1">
+                <h2 style="margin-bottom: 20px; font-family: 'Cormorant Garamond';">Personal Details</h2>
+                <div class="fg"><label>Full Name</label><input type="text" id="fullName" placeholder="Name"></div>
+                <div class="fg"><label>WhatsApp Number</label><input type="tel" id="phone" placeholder="237..."></div>
+                <div class="fg"><label>City</label><select id="city"><option>Yaoundé</option><option>Douala</option><option>Buea</option></select></div>
+                <button class="btn-next" onclick="goNext()">Continue</button>
+            </div>
+            <div class="step-panel" id="step2">
+                <h2 style="margin-bottom: 20px; font-family: 'Cormorant Garamond';">Business Track</h2>
+                <div class="fg"><label>Major Track</label><select id="major"><option>Digital Marketing</option><option>Agriculture</option><option>Catering</option></select></div>
+                <div class="fg"><label>Education</label><select id="education"><option>GCE A Level</option><option>University Degree</option></select></div>
+                <button class="btn-next" id="subBtn" onclick="submitApp()">Submit Application</button>
+            </div>
+            <div id="success" style="display:none; text-align:center;">
+                <h2 style="color:var(--gold);">Application Logged</h2>
+                <p id="refCode" style="margin: 20px 0; font-weight: bold;"></p>
+                <button class="btn-next" id="waBtn">Finalize on WhatsApp</button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div id="adminModal">
+    <h2 style="color:var(--gold);">Admissions Dashboard</h2>
+    <button onclick="document.getElementById('adminModal').style.display='none'" style="margin: 20px 0; padding: 10px; cursor: pointer;">Exit</button>
+    <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+        <thead><tr style="text-align: left; border-bottom: 1px solid var(--gold);"><th>Name</th><th>Track</th><th>Phone</th></tr></thead>
+        <tbody id="adminBody"></tbody>
+    </table>
+</div>
+
+<script>
+const _supabaseUrl = 'https://kcarrzcxwhhcicclcxlc.supabase.co';
+const _supabaseKey = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImtjYXJyemN4d2hoY2ljY2xjeGxjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgxNDUyMDAsImV4cCI6MjA5MzcyMTIwMH0.LgCvABsfKZNVwE7tQQIyJrdRKfoJ_TpdRuEb6QU0yNo';
+const _supabase = supabase.createClient(_supabaseUrl, _supabaseKey);
+
+function goNext() {
+    document.getElementById('step1').classList.remove('active');
+    document.getElementById('step2').classList.add('active');
+}
+
+async function submitApp() {
+    const btn = document.getElementById('subBtn'); btn.disabled = true; btn.textContent = 'Processing...';
+    const name = document.getElementById('fullName').value;
+    const major = document.getElementById('major').value;
+    const ref = 'AA-' + Math.random().toString(36).substr(2, 6).toUpperCase();
+
+    const { error } = await _supabase.from('applications').insert([{
+        full_name: name, phone: document.getElementById('phone').value,
+        city: document.getElementById('city').value, major: major, education: document.getElementById('education').value
+    }]);
+
+    if (error) { alert(error.message); btn.disabled = false; }
+    else {
+        document.getElementById('step2').style.display = 'none';
+        document.getElementById('success').style.display = 'block';
+        document.getElementById('refCode').textContent = ref;
+        document.getElementById('waBtn').onclick = () => {
+            window.open(`https://wa.me/237670791352?text=Hello Apex Academy! I'm ${name}. Ref: ${ref}. I applied for ${major}.`, '_blank');
+            window.location.reload();
+        };
+    }
+}
+
+document.addEventListener('keydown', async (e) => {
+    if (e.ctrlKey && e.altKey && e.key === 'a') {
+        document.getElementById('adminModal').style.display = 'block';
+        const { data } = await _supabase.from('applications').select('*');
+        document.getElementById('adminBody').innerHTML = data.map(a => `<tr><td>${a.full_name}</td><td>${a.major}</td><td>${a.phone}</td></tr>`).join('');
+    }
+});
+</script>
+</body>
+</html>
